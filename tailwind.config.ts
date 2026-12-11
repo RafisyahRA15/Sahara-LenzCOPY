@@ -10,13 +10,15 @@ const config: Config = {
     extend: {
       colors: {
         ivory: '#F5F0E8',
-        charcoal: '#242321',
-        gold: '#B49A6C',
+        charcoal: '#171614',
+        obsidian: '#100F0E',
+        gold: '#C5A572',
+        'gold-light': '#E2CAA0',
         sand: '#D9CBB8',
       },
       fontFamily: {
-        serif: ['Cormorant Garamond', 'serif'],
-        sans: ['Inter', 'sans-serif'],
+        serif: ['Playfair Display', 'Cormorant Garamond', 'serif'],
+        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
       },
     },
   },

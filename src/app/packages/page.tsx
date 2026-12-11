@@ -3,6 +3,8 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BottomNav from "@/components/BottomNav";
+import Reveal from "@/components/Reveal";
+import CursorGlow from "@/components/CursorGlow";
 
 export default function PackagesPage() {
   const packages = [
@@ -17,7 +19,8 @@ export default function PackagesPage() {
         "Maksimal 15 Foto Hasil Edit",
         "Format file digital HD JPG",
       ],
-      whatsappText: "Halo%20SAHARA%20LENZ!%20Saya%20tertarik%20memesan%20paket%20Classic%20(Rp200.000).%20Mohon%20informasi%20mengenai%20jadwal%20yang%20tersedia.%20Terima%20kasih."
+      whatsappText:
+        "Halo%20SAHARA%20LENZ!%20Saya%20tertarik%20memesan%20paket%20Classic%20(Rp200.000).%20Mohon%20informasi%20mengenai%20jadwal%20yang%20tersedia.%20Terima%20kasih.",
     },
     {
       name: "Premium",
@@ -31,7 +34,8 @@ export default function PackagesPage() {
         "Maksimal 25 Foto Hasil Edit",
         "Format file digital HD JPG",
       ],
-      whatsappText: "Halo%20SAHARA%20LENZ!%20Saya%20tertarik%20memesan%20paket%20Premium%20(Rp300.000).%20Mohon%20informasi%20mengenai%20jadwal%20yang%20tersedia.%20Terima%20kasih."
+      whatsappText:
+        "Halo%20SAHARA%20LENZ!%20Saya%20tertarik%20memesan%20paket%20Premium%20(Rp300.000).%20Mohon%20informasi%20mengenai%20jadwal%20yang%20tersedia.%20Terima%20kasih.",
     },
     {
       name: "Elite",
@@ -44,7 +48,8 @@ export default function PackagesPage() {
         "Maksimal 35 Foto Hasil Edit",
         "Format file digital HD JPG",
       ],
-      whatsappText: "Halo%20SAHARA%20LENZ!%20Saya%20tertarik%20memesan%20paket%20Elite%20(Rp400.000).%20Mohon%20informasi%20mengenai%20jadwal%20yang%20tersedia.%20Terima%20kasih."
+      whatsappText:
+        "Halo%20SAHARA%20LENZ!%20Saya%20tertarik%20memesan%20paket%20Elite%20(Rp400.000).%20Mohon%20informasi%20mengenai%20jadwal%20yang%20tersedia.%20Terima%20kasih.",
     },
     {
       name: "Exclusive",
@@ -57,80 +62,98 @@ export default function PackagesPage() {
         "Maksimal 40 Foto Hasil Edit",
         "Format file digital HD JPG",
       ],
-      whatsappText: "Halo%20SAHARA%20LENZ!%20Saya%20tertarik%20memesan%20paket%20Exclusive%20(Rp500.000).%20Mohon%20informasi%20mengenai%20jadwal%20yang%20tersedia.%20Terima%20kasih."
-    }
+      whatsappText:
+        "Halo%20SAHARA%20LENZ!%20Saya%20tertarik%20memesan%20paket%20Exclusive%20(Rp500.000).%20Mohon%20informasi%20mengenai%20jadwal%20yang%20tersedia.%20Terima%20kasih.",
+    },
   ];
 
   return (
-    <main className="min-h-screen flex flex-col bg-charcoal text-ivory pb-16 md:pb-0">
+    <main className="min-h-screen flex flex-col bg-charcoal text-ivory pb-20 md:pb-0 relative overflow-hidden film-grain">
+      <CursorGlow />
       <Navbar />
 
-      <section className="py-20 px-6 max-w-7xl mx-auto w-full flex-1">
-        <div className="text-center mb-16">
-          <span className="text-gold tracking-[0.3em] text-xs uppercase mb-3 block">
+      <section className="py-20 px-6 max-w-7xl mx-auto w-full flex-1 relative z-10">
+        <Reveal className="text-center mb-16">
+          <span className="text-gold tracking-[0.35em] text-xs uppercase mb-3 block">
             Investment & Packages
           </span>
-          <h1 className="font-serif text-4xl md:text-5xl tracking-wide uppercase mb-4">
+          <h1 className="font-serif text-4xl md:text-6xl tracking-wide uppercase mb-4">
             Our Pricelist
           </h1>
-          <p className="text-sand text-sm max-w-xl mx-auto font-light">
+          <p className="text-sand/85 text-sm max-w-xl mx-auto font-light">
             Pilih paket fotografi wisuda yang paling sesuai untuk mengabadikan momen berharga Anda bersama SAHARA LENZ.
           </p>
-        </div>
+        </Reveal>
 
-        {/* Grid Paket (4 Kolom di layar besar agar rapi) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
           {packages.map((pkg, index) => (
-            <div 
-              key={index} 
-              className={`flex flex-col justify-between p-6 border ${pkg.popular ? 'border-gold bg-charcoal/90 relative shadow-2xl scale-[1.02]' : 'border-gold/20 bg-charcoal/50'}`}
-            >
-              {pkg.popular && (
-                <span className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-gold text-charcoal text-[10px] tracking-widest uppercase px-3 py-1 font-semibold">
-                  Most Popular
-                </span>
-              )}
-
-              <div>
-                <h3 className="font-serif text-xl uppercase tracking-wider mb-2 text-ivory">{pkg.name}</h3>
-                <div className="text-gold font-serif text-lg mb-4">{pkg.price}</div>
-                <p className="text-sand text-xs leading-relaxed mb-6 font-light">{pkg.desc}</p>
-                
-                <div className="border-t border-gold/10 pt-4 mb-6">
-                  <p className="text-[11px] uppercase tracking-widest text-sand/70 mb-3">Fasilitas:</p>
-                  <ul className="space-y-2">
-                    {pkg.features.map((feature, fIndex) => (
-                      <li key={fIndex} className="text-xs text-sand flex items-start gap-2">
-                        <span className="text-gold">✦</span> {feature}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              {/* Tombol Book dengan Nomor WhatsApp Baru */}
-              <a
-                href={`https://wa.me/6285111879116?text=${pkg.whatsappText}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`w-full py-3 text-center text-xs tracking-widest uppercase transition duration-300 ${
-                  pkg.popular 
-                    ? 'bg-gold text-charcoal hover:bg-ivory font-medium' 
-                    : 'border border-gold text-gold hover:bg-gold hover:text-charcoal'
+            <Reveal key={pkg.name} delay={index * 100} className="flex">
+              <div
+                className={`w-full flex flex-col justify-between p-7 border transition-all duration-300 hover:-translate-y-2 relative ${
+                  pkg.popular
+                    ? "border-gold bg-gradient-to-b from-obsidian via-charcoal to-obsidian shadow-[0_20px_50px_rgba(197,165,114,0.18)] lg:scale-[1.03]"
+                    : "border-gold/20 bg-obsidian/55 hover:border-gold/60"
                 }`}
               >
-                Book {pkg.name}
-              </a>
-            </div>
+                {pkg.popular && (
+                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gold text-charcoal text-[10px] tracking-[0.25em] uppercase px-4 py-1 font-semibold shadow-lg">
+                    ★ Most Popular
+                  </span>
+                )}
+
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <h3 className="font-serif text-2xl uppercase tracking-wider text-ivory">
+                      {pkg.name}
+                    </h3>
+                    <span className="text-[10px] font-mono text-gold/60">
+                      0{index + 1}
+                    </span>
+                  </div>
+                  <div className="text-gold font-serif text-2xl mb-4">{pkg.price}</div>
+                  <p className="text-sand/80 text-xs leading-relaxed mb-6 font-light">
+                    {pkg.desc}
+                  </p>
+
+                  <div className="border-t border-gold/15 pt-5 mb-8">
+                    <p className="text-[10px] uppercase tracking-[0.25em] text-gold/80 mb-3">
+                      Fasilitas Paket:
+                    </p>
+                    <ul className="space-y-2.5">
+                      {pkg.features.map((feature, fIndex) => (
+                        <li key={fIndex} className="text-xs text-sand/90 flex items-start gap-2.5">
+                          <span className="text-gold mt-0.5">✦</span>
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <a
+                  href={`https://wa.me/6285111879116?text=${pkg.whatsappText}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`btn-shimmer w-full py-3.5 text-center text-xs tracking-[0.22em] uppercase transition-all duration-300 ${
+                    pkg.popular
+                      ? "bg-gold text-charcoal hover:bg-ivory font-semibold shadow-[0_10px_25px_rgba(197,165,114,0.25)]"
+                      : "border border-gold/70 text-gold hover:bg-gold hover:text-charcoal"
+                  }`}
+                >
+                  Book {pkg.name}
+                </a>
+              </div>
+            </Reveal>
           ))}
         </div>
 
-        {/* Catatan Wedding */}
-        <div className="mt-16 text-center border-t border-gold/10 pt-8">
-          <p className="text-xs tracking-widest uppercase text-sand/60">
-            * Layanan Wedding — <span className="text-gold">Coming Soon</span>
-          </p>
-        </div>
+        <Reveal delay={150}>
+          <div className="mt-16 text-center border-t border-gold/15 pt-8">
+            <p className="text-xs tracking-[0.25em] uppercase text-sand/65">
+              * Layanan Wedding — <span className="text-gold font-semibold">Coming Soon</span>
+            </p>
+          </div>
+        </Reveal>
       </section>
 
       <Footer />
